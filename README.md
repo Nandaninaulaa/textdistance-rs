@@ -164,9 +164,35 @@ See [DECISIONS.md](DECISIONS.md) for full details. Highlights:
 - **Trait-based design** — `Distance`, `Similarity`, `VectorDistance` traits for clean abstraction
 - **BigInt arithmetic** — ArithNCD uses `num-rational::BigRational` for exact probability computation
 
-## Contributing
+## Tech Stack
 
-Contributions of every size are welcome. Start with an issue labelled [`good first issue`](https://github.com/hemv-857/textdistance-rs/labels/good%20first%20issue), or open an issue to discuss a larger change before writing code. See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and local checks.
+- **Language:** Rust (edition 2021), zero `unsafe` code
+- **CLI:** [`clap`](https://crates.io/crates/clap) (optional, enabled by the default `cli` feature)
+- **Algorithms:** implemented from scratch in `src/algorithms/` — no external string-distance crates
+- **Core dependencies:** `bzip2`, `flate2`, `lzma-rs`, `num-bigint`, `num-traits`
+- **Verification:** `cargo test` + `proptest`, Python parity adapter (`adapter/`), differential fuzzer (`fuzz/`), Criterion benchmarks (`benches/`)
+- **CI / tooling:** GitHub Actions (format, Clippy, tests), Docker, Dependabot
+
+## Contributing (Winter of Code Social 2026)
+
+This project participates in **Winter of Code Social 2026**. Contributions of every size and experience level are welcome — you do not need prior open-source experience.
+
+- **Read [CONTRIBUTING.md](CONTRIBUTING.md) first.** It covers local setup, code conventions, how to claim an issue, the pull request checklist, and the project's AI policy.
+- **Where to find work:** browse the [open issues](https://github.com/hemv-857/textdistance-rs/issues?q=is%3Aissue+is%3Aopen) and filter by [`good first issue`](https://github.com/hemv-857/textdistance-rs/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22), [`level 1`](https://github.com/hemv-857/textdistance-rs/issues?q=is%3Aissue+is%3Aopen+label%3A%22level+1%22), [`level 2`](https://github.com/hemv-857/textdistance-rs/issues?q=is%3Aissue+is%3Aopen+label%3A%22level+2%22), or [`level 3`](https://github.com/hemv-857/textdistance-rs/issues?q=is%3Aissue+is%3Aopen+label%3A%22level+3%22).
+- **Where to start:** `good first issue` / `level 1` tasks are scoped for first-time contributors. Comment on an issue to claim it and wait to be assigned before writing code. For a larger change, open an issue to discuss scope first.
+- **Quick local check:**
+
+  ```bash
+  cargo fmt --all -- --check
+  cargo clippy --all-targets --all-features
+  cargo test --all-features
+  ```
+
+  Rust stable is the only requirement for these. Python 3 with `textdistance==4.6.2` is needed only for the parity adapter and fuzzer.
+- **Workflow:** fork the repo, branch from `master`, make a focused change, open a pull request that links the issue (`Closes #N`), and describe how you tested it.
+- **WOCS registration:** register at https://woc.codesocial.tech. Only merged PRs with the correct `wocs` and `level 1` / `level 2` / `level 3` labels count toward the leaderboard; maintainers add those labels before merging.
+- **Questions:** ask in the issue comments or in this project's forum in the Code Social Discord server.
+- **AI policy:** AI-assisted contributions are allowed **only with disclosure and full understanding** of the submitted change. See the [AI Policy](CONTRIBUTING.md#ai-policy) in CONTRIBUTING.md before using AI tools.
 
 ## License
 
