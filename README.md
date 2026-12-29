@@ -9,7 +9,7 @@ A complete Rust port of [life4/textdistance](https://github.com/life4/textdistan
 Python's `textdistance` is a pure-Python library. The algorithms are correct but slow for large-scale use. Rust offers:
 
 - **2.7× to 38,960× faster** depending on algorithm (geometric mean: 64×, median: 9.2×)
-- **Zero runtime dependencies** — single 1.0MB binary, no Python interpreter needed
+- **No Python runtime needed** — single 1.0MB binary; runtime dependencies are `bzip2`, `flate2`, `lzma-rs`, `num-bigint` and `num-traits` (see `Cargo.toml`), with `clap` optional behind the `cli` feature
 - **Memory safety** — 0 unsafe blocks, zero panics on valid input
 - **Deterministic performance** — no GC pauses, no import overhead
 
@@ -145,7 +145,7 @@ textdistance-rs/
 │   ├── results.json              # Criterion + Python comparison results
 │   └── criterion_output.txt      # Raw criterion output
 ├── adapter/
-│   └── test_adapter.py           # Test parity adapter (84 tests)
+│   └── test_adapter.py           # Test parity adapter (90 tests)
 ├── tests/
 │   ├── original/                 # Unmodified Python test suite
 │   └── port/                     # Our Rust tests (in src/)

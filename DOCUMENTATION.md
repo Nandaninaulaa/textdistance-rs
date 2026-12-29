@@ -1,6 +1,6 @@
 # textdistance-rs — Complete Technical Documentation
 
-> **A pure-Rust port of Python's `life4/textdistance` library — 43 algorithms, 64–39,000x faster.**
+> **A pure-Rust port of Python's `life4/textdistance` library — 43 algorithms, 2.7x to 38,960x faster (geometric mean 64x; see `bench/results.json`).**
 
 ---
 
