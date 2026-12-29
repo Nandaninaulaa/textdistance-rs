@@ -56,12 +56,12 @@ CI runs these on every pull request, so make sure they pass locally:
 cargo fmt --all -- --check
 cargo clippy --all-targets --all-features
 cargo test --all-features
+cargo test --no-default-features
 ```
 
 If your change touches feature gating, also run:
 
 ```bash
-cargo check --no-default-features
 cargo build --all-features
 ```
 

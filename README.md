@@ -186,6 +186,7 @@ This project participates in **Winter of Code Social 2026**. Contributions of ev
   cargo fmt --all -- --check
   cargo clippy --all-targets --all-features
   cargo test --all-features
+  cargo test --no-default-features
   ```
 
   Rust stable is the only requirement for these. Python 3 with `textdistance==4.6.2` is needed only for the parity adapter and fuzzer.
