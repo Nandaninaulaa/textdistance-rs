@@ -551,7 +551,7 @@ Where `C(x)` is the compressed size of x, and `C(xy)` is the compressed size of 
 
 - **Most complex compression algorithm** — implements a custom `Fraction` type using `BigInt` for exact arithmetic probability computation
 - Builds cumulative probability distribution, finds the smallest dyadic rational within the probability interval
-- Uses `num-rational` and `num-bigint` crates
+- Uses a custom `Fraction` over `num-bigint` (no `num-rational` dependency)
 
 #### RLE NCD (`src/compression/rle_ncd.rs`)
 
@@ -686,21 +686,18 @@ cli = ["dep:clap"]
 
 | Crate | Version | Purpose |
 |-------|---------|---------|
-| `bzip2` | 0.5 | BZ2 compression for NCD algorithms |
+| `bzip2` | 0.6 | BZ2 compression for NCD algorithms |
 | `flate2` | 1.1 | ZLIB compression for NCD algorithms |
-| `lzma-rs` | 0.1 | LZMA compression for NCD algorithms |
-| `num-rational` | 0.4 | Arbitrary-precision rationals for ArithNCD |
-| `num-bigint` | 0.4 | Big integer arithmetic for ArithNCD |
+| `lzma-rs` | 0.3 | LZMA compression for NCD algorithms |
+| `num-bigint` | 0.5 | Big integer arithmetic for ArithNCD |
 | `num-traits` | 0.2 | Numeric trait abstractions |
-| `regex` | 1 | Regular expressions (declared, minimally used) |
-| `nalgebra` | 0.33 | Matrix operations (declared, custom impls used) |
 | `clap` | 4 (optional) | CLI argument parsing |
 
 ### Dev Dependencies
 
 | Crate | Version | Purpose |
 |-------|---------|---------|
-| `criterion` | 0.5 | Benchmarking framework |
+| `criterion` | 0.8 | Benchmarking framework |
 | `proptest` | 1 | Property-based testing (declared) |
 
 ### Release Profile
@@ -781,7 +778,7 @@ These are the source for the adapter's test cases. Integrity verified via SHA-25
 
 ### Criterion.rs Benchmarks (`benches/textdistance_bench.rs`)
 
-- Uses `criterion = "0.5"` with `harness = false`
+- Uses `criterion = "0.8"` with `harness = false`
 - Tests all 5 input pairs across 6 algorithm categories
 - Output: HTML reports in `bench/criterion/`
 
@@ -913,7 +910,7 @@ Documented in `DECISIONS.md` — 18 decisions:
 | 4 | Compression crate deps | `bzip2`, `lzma-rs`, `flate2` for NCD algorithms |
 | 5 | `.chars().count()` for Unicode | Critical fix — `.len()` counts bytes, not chars |
 | 6 | `HashMap<char, usize>` for counters | Replaces Python's `Counter` |
-| 7 | `f64` everywhere; `BigRational` for ArithNCD | Balance of speed and precision |
+| 7 | `f64` everywhere; custom `Fraction` over `num-bigint` for ArithNCD | Balance of speed and precision |
 | 8 | Test parity via adapter | Calls both Python and Rust CLI, diffs outputs |
 | 9 | 36 CLI subcommands | Matches Python API exactly |
 | 10 | Criterion.rs for benchmarks | Standard Rust benchmarking |
@@ -922,7 +919,7 @@ Documented in `DECISIONS.md` — 18 decisions:
 | 13 | MongeElkan uses Damerau-Levenshtein | Matches Python's internal composition |
 | 14 | Editex phonetic groups | 10 groups matching Python exactly |
 | 15 | Vector algorithms as bonus | Library-only, beyond Python's public API |
-| 16 | nalgebra declared | For matrix operations (Mahalanobis/Correlation) |
+| 16 | Manual matrix operations | Mahalanobis/Correlation implemented without `nalgebra` |
 | 17 | Self-written vector tests | No Python originals for vector algorithms |
 | 18 | LCSStr tie-breaking | Known acceptable divergence |
 
@@ -957,7 +954,6 @@ Documented in `DECISIONS.md` — 18 decisions:
 - **Compression NCD** — header stripping is heuristic; different compression libraries may produce different compressed sizes
 - **Vector algorithms** — CLI and library, no Python parity tests
 - **Proptest** — declared but not visibly used in source code
-- **Regex** — declared but minimally used
 
 ---
 
