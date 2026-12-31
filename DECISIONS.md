@@ -33,7 +33,7 @@ Python uses arbitrary precision. We use `f64` which is sufficient for all algori
 We run the original Python test suite against our Rust port via a thin Python adapter. Tests are hashed at kickoff and verified unmodified. The adapter calls both Python and Rust on the same inputs and compares outputs.
 
 ### 9. CLI Binary
-We provide a CLI binary that mirrors the Python API: `textdistance hamming "test" "text"` for each algorithm. 36 subcommands for string-based algorithms. Vector algorithms are library-only (take `&[f64]`).
+We provide a CLI binary that mirrors the Python API: `textdistance hamming "test" "text"` for each algorithm. 43 subcommands: 36 for string-based algorithms and seven for vectors (comma-separated floats).
 
 ### 10. Benchmark Methodology
 We use criterion.rs for micro-benchmarks (100 samples) and compare against Python's pure implementation via `time.perf_counter()` (1000 runs). Both use the same 5 input pairs.

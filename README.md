@@ -34,7 +34,7 @@ One command. Produces `target/release/textdistance` (1.0MB).
 ## Usage
 
 ```bash
-# CLI — 36 subcommands
+# CLI — 43 subcommands
 textdistance hamming "test" "text"
 textdistance levenshtein "test" "text"
 textdistance jaro-winkler "MARTHA" "MARHTA"
@@ -72,10 +72,42 @@ Arithmetic NCD, RLE NCD, BWT-RLE NCD, BZ2 NCD, LZMA NCD, ZLIB NCD, Sqrt NCD, Ent
 ### Vector-based (7)
 Chebyshev, Minkowski, Manhattan, Euclidean, Mahalanobis, Correlation, Kulsinski
 
+### Vector CLI
+
+All seven vector algorithms accept two comma-separated, non-empty vectors of
+finite floats of equal length. Quote each vector; spaces around components,
+negative values and scientific notation are supported.
+
+```bash
+textdistance euclidean "1,2" "3,4"                  # 2.828427...
+textdistance euclidean --squared "1,2" "3,4"        # 8
+textdistance manhattan "1,2" "3,4"                  # 4
+textdistance chebyshev "1,2" "3,4"                  # 2
+textdistance minkowski --p 3 "1,2" "3,4"            # 2.519842...
+textdistance minkowski --p 2 --weight 2 "1,2" "3,4" # 5.656854...
+textdistance correlation "1,2,3" "1,2,4"
+textdistance kulsinski "1,0,1" "0,1,1"
+textdistance mahalanobis --covariance "4,0;0,1" "0,0" "4,3" # 3.605551...
+```
+
+Minkowski defaults to `--p 2 --weight 1`; the order must be at least 1 and
+the weight must be positive. Kulsinski follows the library's threshold:
+values greater than 0.5 are treated as 1 and other values as 0.
+
+Mahalanobis requires `--covariance` with comma-separated columns and
+semicolon-separated rows. Supply a finite, symmetric, positive-definite
+matrix of the same dimension as the vectors; the CLI inverts it using the
+library's matrix inverse helper. Singular or ill-conditioned matrices are
+rejected rather than silently falling back to Euclidean distance.
+
+Vector commands print raw distance (not normalized distance or similarity).
+Malformed or mismatched vectors and invalid options exit non-zero with a
+diagnostic on stderr.
+
 ## CLI Output Note
 
 The CLI returns **distance** for some algorithms and **similarity** for others, matching the Python original's `__call__` behavior:
-- **Returns distance**: hamming, levenshtein, damerau-levenshtein, bag, mra, editex, compression NCD algorithms
+- **Returns distance**: hamming, levenshtein, damerau-levenshtein, bag, mra, editex, compression NCD algorithms, all seven vector algorithms
 - **Returns similarity**: jaro, jaro-winkler, strcmp95, mlipns, needleman-wunsch, smith-waterman, gotoh, token algorithms, sequence algorithms, simple algorithms
 
 This is consistent with the Python original where `Base.__call__()` returns distance and `BaseSimilarity.__call__()` returns similarity.
@@ -128,7 +160,7 @@ cargo bench
 textdistance-rs/
 ├── src/
 │   ├── lib.rs                    # Traits: Distance, Similarity, VectorDistance
-│   ├── main.rs                   # CLI with 36 subcommands
+│   ├── main.rs                   # CLI with 43 subcommands
 │   └── algorithms/
 │       ├── edit/                 # 10 edit-distance algorithms
 │       ├── token/                # 8 token-based algorithms

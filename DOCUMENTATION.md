@@ -72,7 +72,7 @@ textdistance-rs/
 │
 ├── src/
 │   ├── lib.rs                          # Core traits + helpers
-│   ├── main.rs                         # CLI binary (36 subcommands)
+│   ├── main.rs                         # CLI binary (43 subcommands)
 │   └── algorithms/
 │       ├── mod.rs                      # Re-exports all 7 categories
 │       ├── edit/                       # 10 edit-distance algorithms
@@ -592,7 +592,7 @@ Where `C(x)` is the compressed size of x, and `C(xy)` is the compressed size of 
 
 ### 4.7 Vector-Based Algorithms (7)
 
-These operate on `&[f64]` vectors, **not strings**. They are bonus additions beyond the Python original's public API — library-only, no CLI subcommands.
+These operate on `&[f64]` vectors, **not strings**. They are bonus additions beyond the Python original's public API — also available as CLI subcommands.
 
 #### Chebyshev Distance (`src/vector/chebyshev.rs`)
 
@@ -634,13 +634,13 @@ These operate on `&[f64]` vectors, **not strings**. They are bonus additions bey
 
 ## 5. CLI Binary
 
-The binary (`src/main.rs`) provides **36 subcommands** using `clap` (derive mode):
+The binary (`src/main.rs`) provides **43 subcommands** using `clap` (derive mode):
 
 ```bash
 textdistance <algorithm> <s1> <s2>
 ```
 
-### All 36 Subcommands
+### All 43 Subcommands
 
 | Category | Subcommands |
 |----------|-------------|
@@ -650,17 +650,20 @@ textdistance <algorithm> <s1> <s2>
 | **Simple** | `identity`, `length`, `matrix`, `prefix`, `postfix` |
 | **Phonetic** | `mra`, `editex` |
 | **Compression** | `arith-ncd`, `rle-ncd`, `bwtrle-ncd`, `bz2-ncd`, `lzma-ncd`, `zlib-ncd`, `sqrt-ncd`, `entropy-ncd` |
+| **Vector** | `euclidean`, `manhattan`, `chebyshev`, `minkowski`, `correlation`, `kulsinski`, `mahalanobis` |
 
 ### CLI Behavior
 
-Each subcommand:
+Each string subcommand:
 1. Accepts two string arguments (`s1`, `s2`)
 2. Converts to `Vec<char>` (for edit algorithms) or passes as strings (for others)
 3. Calls the appropriate algorithm
 4. Prints the result
 
+Vector subcommands accept two equal-length, comma-separated finite float vectors and print raw vector distance. See the README for Minkowski and Mahalanobis options.
+
 **Returns distance** (lower = more similar):
-- hamming, levenshtein, damerau-levenshtein, bag, mra, editex, all compression NCD algorithms
+- hamming, levenshtein, damerau-levenshtein, bag, mra, editex, all compression NCD algorithms, all seven vector algorithms
 
 **Returns similarity** (higher = more similar):
 - jaro, jaro-winkler, strcmp95, mlipns, needleman-wunsch, smith-waterman, gotoh, all token algorithms, all sequence algorithms, all simple algorithms
@@ -952,7 +955,7 @@ Documented in `DECISIONS.md` — 18 decisions:
 
 - **No external algorithm crates** — some edge cases may differ from optimized reference implementations
 - **Compression NCD** — header stripping is heuristic; different compression libraries may produce different compressed sizes
-- **Vector algorithms** — library-only, no CLI, no Python parity tests
+- **Vector algorithms** — CLI and library, no Python parity tests
 - **Proptest** — declared but not visibly used in source code
 - **Regex** — declared but minimally used
 
