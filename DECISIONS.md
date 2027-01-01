@@ -27,7 +27,7 @@ Python strings are Unicode by default. We use `char` type in Rust which handles 
 Token-based algorithms (Jaccard, Sorensen, etc.) need frequency counting. We use `HashMap<char, usize>` which is the Rust equivalent of Python's `Counter`.
 
 ### 7. Float Precision
-Python uses arbitrary precision. We use `f64` which is sufficient for all algorithm outputs in this library. For arithmetic coding, we use `num-rational::BigRational` for exact probability computation.
+Python uses arbitrary precision. We use `f64` which is sufficient for all algorithm outputs in this library. For arithmetic coding, we use a custom `Fraction` struct over `num-bigint` for exact probability computation.
 
 ### 8. Test Parity Approach
 We run the original Python test suite against our Rust port via a thin Python adapter. Tests are hashed at kickoff and verified unmodified. The adapter calls both Python and Rust on the same inputs and compares outputs.
@@ -54,12 +54,12 @@ Editex uses frozenset character groups for phonetic matching. We use `&[char]` s
 The Python `vector_based.py` is marked as "draft" and is NOT imported in `__init__.py` (not part of the public API). Manhattan, Mahalanobis, and Kulsinski raise `NotImplementedError` in Python. We port ALL 7 algorithms as a **bonus addition** beyond the Python original:
 - **Chebyshev, Minkowski**: Pure implementations, ported faithfully
 - **Manhattan, Euclidean, Kulsinski**: Trivial math, implemented from scratch (Python originals raise NotImplementedError)
-- **Mahalanobis, Correlation**: Need matrix operations, implemented with `nalgebra` crate
+- **Mahalanobis, Correlation**: Need matrix operations, implemented manually without `nalgebra`
 
 Vector algorithms operate on `&[f64]` (float slices), not `&str`. They are tested via Rust unit tests. These are additional algorithms beyond the Python original's public API.
 
-### 16. nalgebra Dependency
-We add `nalgebra = "0.33"` for matrix operations in Mahalanobis and Correlation. This is a well-maintained, safe Rust crate. No unsafe code needed.
+### 16. Manual Matrix Operations
+Matrix inversion and operations for Mahalanobis and Correlation are implemented manually in pure Rust without an external `nalgebra` dependency.
 
 ### 17. Vector Algorithm Test Coverage
 The Python original has NO tests for vector-based algorithms. We write our own unit tests and document this gap. The adapter does not verify parity for these algorithms since there are no original tests to compare against.

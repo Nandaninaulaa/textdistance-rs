@@ -194,7 +194,7 @@ See [DECISIONS.md](DECISIONS.md) for full details. Highlights:
 - **Zero unsafe** — no FFI, no transmutes, no raw pointer arithmetic
 - **Character-aware** — all string algorithms use `.chars().count()` not `.len()` for Unicode correctness
 - **Trait-based design** — `Distance`, `Similarity`, `VectorDistance` traits for clean abstraction
-- **BigInt arithmetic** — ArithNCD uses `num-rational::BigRational` for exact probability computation
+- **BigInt arithmetic** — ArithNCD uses a custom `Fraction` over `num-bigint` for exact probability computation
 
 ## Tech Stack
 
