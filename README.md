@@ -1,6 +1,6 @@
 # textdistance-rs
 
-<a href="https://github.com/hemv-857/textdistance-rs/actions/workflows/ci.yml"><img src="https://github.com/hemv-857/textdistance-rs/actions/workflows/ci.yml/badge.svg" alt="textdistance-rs CI"></a> <a href="https://github.com/hemv-857/textdistance-rs/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a> <img src="https://img.shields.io/badge/Rust-DEA584.svg" alt="Rust">
+<a href="https://github.com/hemv-857/textdistance-rs/actions/workflows/ci.yml"><img src="https://github.com/hemv-857/textdistance-rs/actions/workflows/ci.yml/badge.svg" alt="textdistance-rs CI"></a> <a href="https://github.com/hemv-857/textdistance-rs/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a> <img src="https://img.shields.io/badge/Rust-DEA584.svg" alt="Rust"> <a href="https://crates.io/crates/textdistance-rs"><img src="https://img.shields.io/crates/v/textdistance-rs.svg" alt="crates.io version"></a> <a href="https://docs.rs/textdistance-rs"><img src="https://docs.rs/textdistance-rs/badge.svg" alt="docs.rs documentation"></a>
 
 A complete Rust port of [life4/textdistance](https://github.com/life4/textdistance), a Python library with 43 algorithms for computing distance between sequences.
 
@@ -15,17 +15,21 @@ Python's `textdistance` is a pure-Python library. The algorithms are correct but
 
 ## Installation
 
+Once the crate is available on [crates.io](https://crates.io/crates/textdistance-rs), install it with:
+
 ```bash
 # Library
 cargo add textdistance-rs
 
 # CLI (installs the `textdistance` binary)
-cargo install textdistance-rs
+cargo install textdistance-rs --locked
 ```
 
-From a checkout:
+Before a registry release, or to build the current source, clone the repository:
 
 ```bash
+git clone https://github.com/hemv-857/textdistance-rs.git
+cd textdistance-rs
 cargo build --release
 ```
 
